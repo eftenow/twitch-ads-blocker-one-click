@@ -2,7 +2,6 @@
   const currentScript = document.currentScript;
   const requestId = currentScript?.dataset?.requestId || "";
   const source = "twitchadsblocker-conflict-detector";
-  const ownScriptPresent = Boolean(document.getElementById("twitchadsblocker-vaft"));
   const markers = [];
 
   const addMarker = (name, details) => {
@@ -10,7 +9,7 @@
   };
 
   try {
-    if (!ownScriptPresent && typeof window.twitchAdSolutionsVersion !== "undefined") {
+    if (typeof window.twitchAdSolutionsVersion !== "undefined") {
       addMarker(
         "twitchAdSolutionsVersion",
         `window.twitchAdSolutionsVersion=${String(window.twitchAdSolutionsVersion)}`
@@ -23,7 +22,7 @@
   try {
     const workerString = Function.prototype.toString.call(window.Worker);
     const workerLooksPatched = !workerString.includes("[native code]");
-    if (!ownScriptPresent && workerLooksPatched) {
+    if (workerLooksPatched) {
       addMarker(
         "workerPatched",
         workerString.slice(0, 140)

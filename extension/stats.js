@@ -60,7 +60,7 @@
   };
 
   const isOverlayVisible = () => {
-    const overlay = document.querySelector(".video-player .adblock-overlay");
+    const overlay = document.querySelector(".video-player .tas-adblock-overlay");
     return Boolean(overlay) && overlay.style.display !== "none";
   };
 

@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Configure git identity
         run: |
@@ -28,6 +30,9 @@ jobs:
 
       - name: Update VAFT bundle
         run: ./scripts/update-vaft.sh
+
+      - name: Test blocking
+        run: node --test tests/blocking.test.js
 
       - name: Detect bundle changes
         id: changes

@@ -1,0 +1,37 @@
+--- vaft.js
++++ vaft.js
+@@ -726,5 +726,6 @@
+                 }
+                 url = url.trimEnd();
+-                if (url.endsWith('m3u8')) {
++                const path = url.split(/[?#]/, 1)[0];
++                if (path.endsWith('.m3u8') && !path.includes('/channel/hls/')) {
+                     return new Promise(function(resolve, reject) {
+                         const processAfter = async function(response) {
+@@ -736,5 +737,5 @@
+                         };
+                         realFetch(url, options).then(function(response) {
+-                            processAfter(response);
++                            return processAfter(response);
+                         })['catch'](function(err) {
+                             reject(err);
+@@ -756,5 +757,5 @@
+                                 const serverTime = getServerTimeFromM3u8(encodingsM3u8);
+                                 let streamInfo = StreamInfos[channelName];
+-                                if (streamInfo != null && streamInfo.EncodingsM3U8 != null && (await realFetch(streamInfo.EncodingsM3U8.match(/^https:.*\.m3u8$/m)?.[0])).status !== 200) {
++                                if (streamInfo != null && streamInfo.EncodingsM3U8 != null && (await realFetch(streamInfo.EncodingsM3U8.match(/^https:.*\.m3u8(?:[?#].*)?$/m)?.[0])).status !== 200) {
+                                     // The cached encodings are dead (the stream probably restarted)
+                                     streamInfo = null;
+@@ -872,5 +873,5 @@
+                         };
+                         realFetch(url, options).then(function(response) {
+-                            processAfter(response);
++                            return processAfter(response);
+                         })['catch'](function(err) {
+                             reject(err);
+@@ -4952,5 +4953,4 @@
+         } catch {}
+     }
+-    checkForUpdate();
+     // User mute intent: a mute/unmute of the player <video> within 1.5s of input aimed at the player (click,
+     // drag or wheel on the player, or a key pressed outside a text field: Twitch's mute button, volume slider,
