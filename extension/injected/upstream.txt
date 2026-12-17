@@ -1,3 +1,3 @@
-source=https://raw.githubusercontent.com/pixeltris/TwitchAdSolutions/master/vaft/vaft.user.js
-version=37.0.0
-commit=43df84b9b703ef332f059c1338215fa9b787faa6
+source=https://raw.githubusercontent.com/Helli24/TwitchAdSolutions/9167fed616b9984de5b483214eb03864fc9cd370/vaft/vaft.user.js
+version=68.22.0
+commit=9167fed616b9984de5b483214eb03864fc9cd370

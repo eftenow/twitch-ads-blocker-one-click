@@ -20,7 +20,7 @@
 
 **NoBreak** is a free, open-source browser extension that keeps Twitch streams playing when an ad break starts.
 
-It packages the `vaft` engine from [pixeltris/TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions), one of the most widely used Twitch ad-blocking scripts, into an extension you install in a minute. No uBlock Origin filters, no userscript manager, no settings to tweak.
+It packages the [Helli24 fork of VAFT](https://github.com/Helli24/TwitchAdSolutions), one of the most widely used Twitch ad-blocking scripts, into an extension you install in a minute. No uBlock Origin filters, no userscript manager, no settings to tweak.
 
 ## Features
 
@@ -99,7 +99,7 @@ Every Twitch ad blocker breaks now and then when Twitch changes something. If on
 ### Layout
 
 - `extension/`: the extension itself (Manifest V3, shared by all browsers).
-- `extension/injected/vaft.js`: the upstream engine, synced by `scripts/update-vaft.sh`. Never edit by hand.
+- `extension/injected/vaft.js`: the upstream engine, synced by `scripts/update-vaft.sh`. The sync applies `scripts/vaft.patch` for local playlist fixes and to disable the userscript update check. Never edit by hand. Run `node --test tests/blocking.test.js` after syncing.
 - `extension/stats.js`, `extension/watchdog.js`, `extension/inject.js`: NoBreak's own content scripts.
 - `scripts/`: packaging, Firefox signing and engine sync.
 - `site/`: the landing page, deployed to GitHub Pages.
@@ -128,7 +128,7 @@ Artifacts are created in `dist/stores/<version>/`. Store submission steps: [`doc
 
 ## Credits
 
-The ad-blocking engine (`vaft`) is by [pixeltris/TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions), licensed under MIT ([license copy](third_party/LICENSE-pixeltris-TwitchAdSolutions.txt)). NoBreak adds the packaging, watchdog, conflict detection, stats and release automation around it.
+NoBreak uses [Helli24’s fork](https://github.com/Helli24/TwitchAdSolutions) of the VAFT engine by [pixeltris/TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions), licensed under MIT ([license copy](third_party/LICENSE-pixeltris-TwitchAdSolutions.txt)). NoBreak adds the packaging, watchdog, conflict detection, stats and release automation around it.
 
 ## Support
 

@@ -111,8 +111,11 @@
       (document.head || document.documentElement).appendChild(detectorScript);
     });
 
-  Promise.all([getEnabled(), runConflictDetection()]).then(([enabled, conflictInfo]) => {
+  runConflictDetection().then((conflictInfo) => {
     storageSet({ [conflictStorageKey]: conflictInfo });
+  });
+
+  getEnabled().then((enabled) => {
     if (enabled) {
       inject();
     }
